@@ -94,7 +94,7 @@ public class SecurityConfig {
                                         "/api/students/**")
                                 .hasRole("ADMIN")
 
-                        .requestMatchers("/actuator/health").permitAll()
+                        .requestMatchers("/actuator/health","/actuator/health/**").permitAll()
                         .requestMatchers("/actuator/info","/actuator/metrics","/actuator/metrics/**").hasRole("ADMIN")
 
                         // Any Other Request Requires Authentication

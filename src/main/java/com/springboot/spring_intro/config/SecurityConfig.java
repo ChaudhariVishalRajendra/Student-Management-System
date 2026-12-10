@@ -51,11 +51,13 @@ public class SecurityConfig {
                 .csrf(csrf-> csrf.disable())
                 .authorizeHttpRequests(auth->auth
 
-                        // Render Health Check, Error & Swagger/OpenAPI
+                        // Render Health Check, Actuator Health, Error & Swagger/OpenAPI
                         .requestMatchers(
                                 "/",
                                 "/error",
                                 "/favicon.ico",
+                                "/actuator/health",
+                                "/actuator/health/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/swagger-ui.html/**",
@@ -93,9 +95,6 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.DELETE,
                                         "/api/students/**")
                                 .hasRole("ADMIN")
-
-                        .requestMatchers("/actuator/health","/actuator/health/**").permitAll()
-                        .requestMatchers("/actuator/info","/actuator/metrics","/actuator/metrics/**").hasRole("ADMIN")
 
                         // Any Other Request Requires Authentication
                                 .anyRequest()

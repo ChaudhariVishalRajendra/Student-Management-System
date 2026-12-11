@@ -57,7 +57,7 @@ public class SecurityConfig {
                                 "/error",
                                 "/favicon.ico",
                                 "/actuator/health",
-                                "/actuator/health/**",
+                                "/actuator/info",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/swagger-ui.html/**",
@@ -95,6 +95,9 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.DELETE,
                                         "/api/students/**")
                                 .hasRole("ADMIN")
+
+                        .requestMatchers("/actuator/health","/actuator/health/**").permitAll()
+                        .requestMatchers("/actuator/info","/actuator/metrics","/actuator/metrics/**").hasRole("ADMIN")
 
                         // Any Other Request Requires Authentication
                                 .anyRequest()

@@ -14,7 +14,19 @@ import org.springframework.context.annotation.Configuration;
         info = @Info(
                 title = "Student Management System API",
                 version = "1.0",
-                description = "REST APIs for Student Management System"
+                description = """
+                        REST APIs for Student Management System.
+                        
+                        ### Demo Admin Credentials
+                        - **Email:** `admin@gmail.com`
+                        - **Password:** `admin@100`
+                        
+                        ### How to Test Protected APIs
+                        1. Expand **Authentication APIs** -> `POST /auth/login` -> Click **Try it out** and execute with the demo credentials above.
+                        2. Copy the `accessToken` value from the response.
+                        3. Click the **Authorize** button at the top right and paste **only the token** (do not include `Bearer `).
+                        4. You can now test all protected endpoints.
+                        """
         ),
         servers = @Server(url = "/", description = "Default Server URL"),
         security = @SecurityRequirement(name = "bearerAuth")
